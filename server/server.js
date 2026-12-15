@@ -1,9 +1,9 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const usersFile = path.join(__dirname, "users") 
-const commentsFile = path.join(__dirname, "comments")
-const ratingsFile = path.join(__dirname, "ratings")
+const usersFile = path.join(__dirname, "users.json") 
+const commentsFile = path.join(__dirname, "comments.json")
+const ratingsFile = path.join(__dirname, "ratings.json")
 const readUsers = () => {
   if (!fs.existsSync(usersFile)) {
     return [];
