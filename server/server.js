@@ -1,11 +1,14 @@
 const http = require("http");
 const fs = require("fs");
-
+const path = require("path");
+const usersFile = path.join(__dirname, "users") 
+const commentsFile = path.join(__dirname, "comments")
+const ratingsFile = path.join(__dirname, "ratings")
 const readUsers = () => {
-  if (!fs.existsSync("users.json")) {
+  if (!fs.existsSync(usersFile)) {
     return [];
   }
-  const raw = fs.readFileSync("users.json", "utf8");
+  const raw = fs.readFileSync(usersFile, "utf8");
   if (!raw) {
     return [];
   }
@@ -13,7 +16,7 @@ const readUsers = () => {
 };
 
 const writeUsers = (users) => {
-  fs.writeFileSync("users.json", JSON.stringify(users), "utf8");
+  fs.writeFileSync(usersFile, JSON.stringify(users), "utf8");
 };
 
 const server = http.createServer((req, res) => {
@@ -171,12 +174,12 @@ const server = http.createServer((req, res) => {
       );
     }
 
-    if (!fs.existsSync("comments.json")) {
+    if (!fs.existsSync(commentsFile)) {
       res.writeHead(200);
       return res.end(JSON.stringify([]));
     }
 
-    const raw = fs.readFileSync("comments.json", "utf8");
+    const raw = fs.readFileSync(commentsFile, "utf8");
     if (!raw) {
       res.writeHead(200);
       return res.end(JSON.stringify([]));
@@ -239,8 +242,8 @@ const server = http.createServer((req, res) => {
         }
 
         let comments = [];
-        if (fs.existsSync("comments.json")) {
-          const raw = fs.readFileSync("comments.json", "utf8");
+        if (fs.existsSync(commentsFile)) {
+          const raw = fs.readFileSync(commentsFile, "utf8");
           if (raw) {
             comments = JSON.parse(raw);
           }
@@ -257,7 +260,7 @@ const server = http.createServer((req, res) => {
         };
 
         comments.push(newComment);
-        fs.writeFileSync("comments.json", JSON.stringify(comments), "utf8");
+        fs.writeFileSync(commentsFile, JSON.stringify(comments), "utf8");
 
         res.writeHead(201);
         return res.end(
@@ -295,8 +298,8 @@ const server = http.createServer((req, res) => {
     }
 
     let data = [];
-    if (fs.existsSync("ratings.json")) {
-      const raw = fs.readFileSync("ratings.json", "utf8");
+    if (fs.existsSync(ratingsFile)) {
+      const raw = fs.readFileSync(ratingsFile, "utf8");
       if (raw && raw.trim() !== "") {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -390,8 +393,8 @@ const server = http.createServer((req, res) => {
 
         let data = [];
 
-        if (fs.existsSync("ratings.json")) {
-          const raw = fs.readFileSync("ratings.json", "utf8");
+        if (fs.existsSync(ratingsFile)) {
+          const raw = fs.readFileSync(ratingsFile, "utf8");
           if (raw && raw.trim() !== "") {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) {
@@ -432,7 +435,7 @@ const server = http.createServer((req, res) => {
           });
         }
 
-        fs.writeFileSync("ratings.json", JSON.stringify(data), "utf8");
+        fs.writeFileSync(ratingsFile, JSON.stringify(data), "utf8");
 
         let sum = 0;
         let count = 0;
