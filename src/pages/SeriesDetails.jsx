@@ -377,9 +377,7 @@ const SeriesDetails = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {cast.slice(0, 10000).map((actor) => {
-                const actorPoster = actor.profile_path
-                  ? `${TMDB_IMAGE_URL}${actor.profile_path}`
-                  : "https://via.placeholder.com/500x750?text=No+Image";
+                const actorPoster = `${TMDB_IMAGE_URL}${actor.profile_path}`
 
                 return (
                   <Link

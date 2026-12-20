@@ -89,9 +89,7 @@ const Artists = () => {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
             {persons.map((artist) => {
-              const poster = artist.profile_path
-                ? `${TMDB_IMAGE_URL}${artist.profile_path}`
-                : "https://via.placeholder.com/500x750?text=No+Image";
+              const poster = `${TMDB_IMAGE_URL}${artist.profile_path}`
 
               return (
                 <div

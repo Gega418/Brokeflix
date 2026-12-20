@@ -424,7 +424,7 @@ const server = http.createServer((req, res) => {
           data[existingIndex].updatedAt = new Date().toISOString();
         } else {
           data.push({
-            id: Date.now(),
+            id: (data.at(-1)?.id || 0) + 1,
             targetType: targetType,
             targetId: String(targetId),
             userId: userId,

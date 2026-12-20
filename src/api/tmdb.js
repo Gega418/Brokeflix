@@ -30,17 +30,6 @@ export const fetchMovieDetails = async (movieId) => {
   return await fetchFromTMDB(`/movie/${movieId}`);
 };
 
-export const fetchMovieTrailer = async (movieId) => {
-  const data = await fetchFromTMDB(`/movie/${movieId}/videos`);
-  if (!data || !data.results) return null;
-  
-  const trailer = data.results.find(
-    (video) => (video.type === 'Trailer' || video.type === 'Teaser') && video.site === 'YouTube'
-  );
-  return trailer ? trailer.key : null;
-};
-
-
 
 export const fetchPopularTVShows = async (page = 1) => {
   const data = await fetchFromTMDB('/tv/popular', `&page=${page}`);
@@ -61,12 +50,4 @@ export const fetchPopularPeople = async (page = 1) => {
 export const fetchMovieCredits = async (movieId) => {
   const data = await fetchFromTMDB(`/movie/${movieId}/credits`);
   return data ? data.cast : [];
-};
-
-
-
-export const searchMulti = async (query) => {
-  if (!query) return [];
-  const data = await fetchFromTMDB('/search/multi', `&query=${encodeURIComponent(query)}`);
-  return data ? data.results : [];
 };

@@ -236,9 +236,7 @@ const MovieDetails = () => {
     id: movie.id,
     mediaType: "movie",
     title: movie.title,
-    image: movie.poster_path
-      ? `${TMDB_IMAGE_URL}${movie.poster_path}`
-      : "https://via.placeholder.com/500x750?text=No+Image",
+    image: `${TMDB_IMAGE_URL}${movie.poster_path}`,
     subtitle: movie.release_date ? movie.release_date.slice(0, 4) : "Movie",
   };
 

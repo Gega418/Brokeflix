@@ -231,9 +231,7 @@ const ArtistsDetails = () => {
     }
   };
 
-  const poster = artists.profile_path
-    ? `${TMDB_IMAGE_URL}${artists.profile_path}`
-    : "https://via.placeholder.com/500x750?text=No+Image";
+  const poster = `${TMDB_IMAGE_URL}${artists.profile_path}`
 
   const credits = artists.combined_credits?.cast || [];
   const scoreButtons = [1,2,3,4,5,6,7,8,9,10]

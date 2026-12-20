@@ -39,6 +39,7 @@ function AppContent() {
             path="/profile"
             element={user ? <Profile /> : <Navigate to="/login" replace />}
           />
+          <Route path="*" element={<h1 className="text-5xl text-red-700">404 error page not found</h1>}/>
         </Routes>
       </main>
 

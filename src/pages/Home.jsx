@@ -218,9 +218,7 @@ const Home = () => {
             {trendingItems.map((item) => {
               const title = item.title || item.name || "Untitled";
               const date = item.release_date || item.first_air_date || "";
-              const poster = item.poster_path
-                ? `${TMDB_IMAGE_URL}${item.poster_path}`
-                : "https://via.placeholder.com/500x750?text=No+Image";
+              const poster = `${TMDB_IMAGE_URL}${item.poster_path}`
               const targetRoute =
                 item.media_type === "tv"
                   ? `/series/${item.id}`

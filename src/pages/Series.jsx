@@ -261,9 +261,7 @@ const Series = () => {
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
                 {series.map((serie) => {
-                  const poster = serie.poster_path
-                    ? `${TMDB_IMAGE_URL}${serie.poster_path}`
-                    : "https://via.placeholder.com/500x750?text=No+Image";
+                  const poster = `${TMDB_IMAGE_URL}${serie.poster_path}`
 
                   return (
                     <div
