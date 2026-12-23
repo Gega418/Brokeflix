@@ -101,7 +101,7 @@ const ArtistsDetails = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          targetType: "movie",
+          targetType: "artist",
           targetId: id,
           text: commentText,
           userId: user.id,
