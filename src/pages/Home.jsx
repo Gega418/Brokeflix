@@ -142,7 +142,7 @@ const Home = () => {
       <div
         className="relative w-full h-100 md:h-125 bg-contain bg-center flex flex-col justify-between p-8 text-white transition-all duration-500"
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(9, 9, 11, 0.96), rgba(127, 29, 29, 0.35), rgba(9, 9, 11, 0.5)), url(${backdropUrl})`,
+          backgroundImage: `url(${backdropUrl})`,
         }}
       >
         <div className="max-w-2xl mt-auto mb-8">
