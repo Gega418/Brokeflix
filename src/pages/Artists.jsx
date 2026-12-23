@@ -94,7 +94,7 @@ const Artists = () => {
               return (
                 <div
                   key={artist.id}
-                  className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden group"
+                  className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden"
                 >
                   <Link to={`/artists/${artist.id}`}>
                     <img
@@ -104,7 +104,7 @@ const Artists = () => {
                     />
                   </Link>
                   <div className="p-3 space-y-1">
-                    <h2 className="text-sm font-semibold group-hover:text-red-400 transition">
+                    <h2 className="text-sm font-semibold hover:text-red-400 transition">
                       {artist.name}
                     </h2>
                     <p className="text-xs text-zinc-400">
